@@ -20,6 +20,30 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.monitor_private_link_scopes : (
+        (length(v.name) >= 1 && length(v.name) <= 255) && (can(regex("^[a-zA-Z0-9()-_.]*[a-zA-Z0-9_-]$", v.name)))
+      )
+    ])
+    error_message = "all of: must be between 1 and 255 characters; only allows alphanumeric characters, periods, underscores, hyphens and parenthesis and cannot end in a period"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_private_link_scopes : (
+        v.ingestion_access_mode == null || (contains(["Open", "PrivateOnly"], v.ingestion_access_mode))
+      )
+    ])
+    error_message = "must be one of: Open, PrivateOnly"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_private_link_scopes : (
+        v.query_access_mode == null || (contains(["Open", "PrivateOnly"], v.query_access_mode))
+      )
+    ])
+    error_message = "must be one of: Open, PrivateOnly"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_private_link_scopes : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -44,11 +68,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.monitor_private_link_scopes : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_private_link_scopes : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 

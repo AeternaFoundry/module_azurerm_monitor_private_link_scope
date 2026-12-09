@@ -8,6 +8,11 @@ Optional:
     - ingestion_access_mode
     - query_access_mode
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +21,12 @@ EOT
     ingestion_access_mode = optional(string)
     query_access_mode     = optional(string)
     tags                  = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

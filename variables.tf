@@ -42,7 +42,7 @@ EOT
         v.ingestion_access_mode == null || (contains(["Open", "PrivateOnly"], v.ingestion_access_mode))
       )
     ])
-    error_message = "must be one of: Open, PrivateOnly"
+    error_message = "must be one of: \"Open\", \"PrivateOnly\""
   }
   validation {
     condition = alltrue([
@@ -50,7 +50,7 @@ EOT
         v.query_access_mode == null || (contains(["Open", "PrivateOnly"], v.query_access_mode))
       )
     ])
-    error_message = "must be one of: Open, PrivateOnly"
+    error_message = "must be one of: \"Open\", \"PrivateOnly\""
   }
   validation {
     condition = alltrue([
